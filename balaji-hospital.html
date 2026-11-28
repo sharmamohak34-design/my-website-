@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shree Balaji Action Medical Institute</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBFAF7;--surf:#fff;--ink:#16302E;--mute:#5B6F6C;--teal:#0E5A57;--mint:#DDEFEA;--line:#D6E0DD;--red:#C23B4E;--amber:#B7791F;--green:#1F7A4D;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0F1D1C;--surf:#172827;--ink:#E8F1EF;--mute:#9DB3AF;--teal:#5FC4BC;--mint:#1D3836;--line:#2A4442;--red:#F0788A;--amber:#E5B25D;--green:#5FCB94}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque',Georgia,sans-serif;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(2rem,5vw,3.4rem)}h2{font-size:clamp(1.5rem,3vw,2rem)}
+a{color:inherit}.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;gap:20px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.brand{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:1.05rem;margin-right:auto}
+nav a{margin-right:14px;text-decoration:none;color:var(--mute)}nav a:hover{color:var(--ink)}
+button,select,input{font:inherit;color:inherit}
+.btn{background:var(--teal);color:var(--bg);border:0;border-radius:8px;padding:10px 16px;font-weight:600;cursor:pointer}
+.btn.sos{background:var(--red);color:#fff}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.hero{padding:48px 0 32px;display:grid;gap:32px;grid-template-columns:1.1fr 1fr}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+.hero p{color:var(--mute);max-width:46ch}
+.panel{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:18px}
+select,input{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);margin:6px 0 12px}
+.doc{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.doc small{color:var(--mute);display:block}
+.pill{border-radius:99px;padding:3px 10px;font-size:.85rem;font-weight:600;border:1px solid currentColor;white-space:nowrap}
+.in{color:var(--green)}.busy{color:var(--amber)}.off{color:var(--red)}
+section{padding:36px 0;border-top:1px solid var(--line)}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}
+.routes{display:grid;gap:14px;grid-template-columns:repeat(3,1fr)}@media(max-width:760px){.routes{grid-template-columns:1fr}}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{border:1px solid var(--line);background:transparent;border-radius:99px;padding:7px 14px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--teal);color:var(--bg);border-color:var(--teal)}
+.token{border:2px dashed var(--teal);border-radius:12px;padding:16px;text-align:center;background:var(--mint)}
+.token b{display:block;font:700 3rem/1 'Bricolage Grotesque',sans-serif}
+.token .room{font-size:1.6rem;font-weight:700}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.empty{color:var(--mute)}#toast{min-height:1.4em;color:var(--teal);font-weight:600;margin-top:8px}
+footer{padding:28px 0;color:var(--mute);font-size:.9rem}
+@media(prefers-reduced-motion:no-preference){.token{animation:pop .3s}@keyframes pop{from{transform:scale(.96);opacity:.4}}}
+</style></head><body>
+<header><div class="wrap"><div class="brand">Shree Balaji Action Medical Institute</div>
+<nav><a href="#doctors">Doctors</a><a href="#costs">Costs</a><a href="#visit">Your visit</a><a href="#system">Try the decks</a></nav>
+<a class="btn sos" href="tel:102" style="text-decoration:none">Emergency: call 102</a></div></header>
+
+<main class="wrap">
+<div class="hero">
+<div><h1>See your doctor without the running around.</h1>
+<p>Check who is available, get a token, and follow the next step to the right room. Your file reaches the nurse before you do.</p>
+<p><a class="btn" href="#doctors" style="text-decoration:none;display:inline-block">Check doctor availability</a></p></div>
+<div class="panel" id="doctors"><h3>Doctors today</h3>
+<label for="spec">Speciality</label>
+<select id="spec"></select><div id="doclist" aria-live="polite"></div>
+<small class="empty">Sample data for this design project.</small></div>
+</div>
+
+<section id="visit"><h2>Three ways to start your visit</h2>
+<div class="routes">
+<div class="panel"><h3>Online</h3><p>Book a slot, see the doctor’s status, and check in from your phone.</p></div>
+<div class="panel"><h3>Kiosk</h3><p>No phone or no booking? Tap four large buttons and take a printed token with your room number.</p></div>
+<div class="panel"><h3>Reception</h3><p>Prefer to talk to someone? Our staff register you, scan any outside prescription, and hand you the same token.</p></div></div></section>
+
+<section id="costs"><h2>Estimated costs</h2>
+<table><tr><th>Service</th><th>Estimate</th></tr>
+<tr><td>OPD consultation</td><td>Rs 500 to Rs 800</td></tr>
+<tr><td>Blood panel (basic)</td><td>Rs 600 to Rs 1,200</td></tr>
+<tr><td>X-ray (single view)</td><td>Rs 400 to Rs 700</td></tr></table>
+<p class="empty">Placeholder figures. Replace with the hospital’s real rates.</p></section>
+
+<section id="system"><h2>Try it: patient, reception, nurse and doctor decks</h2>
+<p class="empty">Book as a patient, then switch decks to act as reception, the nurse and the doctor. Your tracker updates from their actions.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="panel" id="view" aria-live="polite"></div><div id="toast" role="status"></div></section>
+</main>
+<footer><div class="wrap">Interaction design project: hospital website redesign. Prototype, not a real hospital service.</div></footer>
+
+<script>
+const DOCS=[{n:"Dr. A. Sharma",s:"General Medicine",r:12,f:2,st:"in"},{n:"Dr. R. Das",s:"General Medicine",r:14,f:2,st:"busy"},{n:"Dr. P. Gogoi",s:"Orthopaedics",r:21,f:3,st:"in"},{n:"Dr. S. Kaur",s:"Paediatrics",r:5,f:1,st:"off"},{n:"Dr. M. Iyer",s:"Cardiology",r:31,f:4,st:"busy"},{n:"Dr. N. Bora",s:"Gynaecology",r:8,f:1,st:"in"}];
+const LBL={in:"In OPD",busy:"With patient",off:"On leave"};
+const specs=[...new Set(DOCS.map(d=>d.s))];
+const $=id=>document.getElementById(id);
+$("spec").innerHTML=specs.map(s=>`<option>${s}</option>`).join("");
+function drawDocs(){$("doclist").innerHTML=DOCS.filter(d=>d.s==$("spec").value).map(d=>`<div class="doc"><div><b>${d.n}</b><small>Room ${d.r}, floor ${d.f}</small></div><span class="pill ${d.st}">${LBL[d.st]}</span></div>`).join("")}
+$("spec").onchange=drawDocs;drawDocs();
+
+const STEPS=["Booked","Room assigned","Arrived, nurse has your file","Doctor has called you in"];
+const TABS=["Patient","Reception","Nurse","Doctor"];
+let P=[],n=100,tab="Patient",alerts=[],notes=[];
+function toast(t){$("toast").textContent=t}
+function go(t){tab=t;toast("");draw()}
+const me=()=>P[P.length-1];
+const sIdx=p=>({reg:0,ass:1,arr:2,done:3})[p.st];
+function tok(p){return`<div class="token"><small>Your token</small><b>${p.t}</b><div>${p.name}</div><div class="room">Room ${p.d.r}, floor ${p.d.f}</div><small>${p.d.s}</small></div>`}
+function draw(){
+$("tabs").innerHTML=TABS.map(t=>`<button role="tab" aria-selected="${t==tab}" onclick="go('${t}')">${t} deck</button>`).join("");
+const v=$("view"),p=me();
+if(tab=="Patient"){
+if(!p){v.innerHTML=`<h3>Book a visit</h3><label for="kn">Your name</label><input id="kn" placeholder="Type your name" autocomplete="off"><label for="kd">Speciality</label><select id="kd">${specs.map(s=>`<option>${s}</option>`).join("")}</select><button class="btn" onclick="book()">Book and get token</button>`;return}
+const i=sIdx(p);
+const msg=["Your file is with reception. We are assigning your room.","Go to Room "+p.d.r+", floor "+p.d.f+". The nurse is expecting you.","The nurse has your file. The doctor will call you in shortly.","The doctor has called you in. Please go inside."][i];
+v.innerHTML=tok(p)+`<ol style="list-style:none;padding:0;margin:16px 0">${STEPS.map((x,k)=>`<li class="card" style="margin-bottom:6px;${k==i?"border-color:var(--teal);background:var(--mint)":""}"><span>${x}</span><span class="pill ${k<i?"in":k==i?"busy":""}">${k<i?"Done":k==i?"Now":"Next"}</span></li>`).join("")}</ol><p><b>${msg}</b></p><button class="btn ghost" onclick="help()">Need help?</button> <button class="btn ghost" onclick="P=[];draw()">Start over</button>`}
+else if(tab=="Reception"){
+const q=P.filter(x=>x.st=="reg");
+v.innerHTML=`<h3>Reception queue</h3>${alerts.map(a=>`<div class="card"><span class="pill off">${a}</span><button class="btn ghost" onclick="alerts=[];draw();toast('Staff sent to help.')">Send staff</button></div>`).join("")}${q.map(x=>`<div class="card"><span><b>${x.t}</b> ${x.name}<br><small>${x.d.s}</small></span><button class="btn" onclick="setSt('${x.t}','ass','Room assigned. Nurse deck alerted.')">Assign to Room ${x.d.r}</button></div>`).join("")||'<p class="empty">No patients waiting for a room. Book one on the Patient deck.</p>'}`}
+else if(tab=="Nurse"){
+const a=P.filter(x=>x.st=="ass");
+v.innerHTML=`<h3>Patients arriving</h3>${notes.map(m=>`<div class="card"><span class="pill busy">${m}</span><button class="btn ghost" onclick="notes=[];draw()">Got it</button></div>`).join("")}${a.map(x=>`<div class="card"><span><b>${x.t}</b> ${x.name}<br><small>Room ${x.d.r}, ${x.d.s}</small></span><button class="btn" onclick="setSt('${x.t}','arr','Arrival confirmed. Patient deck updated.')">Confirm arrival</button></div>`).join("")||'<p class="empty">No patients on the way. Assign a room on the Reception deck.</p>'}`}
+else{const a=P.filter(x=>x.st=="arr");v.innerHTML=`<h3>Next patient</h3>${a.map(x=>`<div class="card" style="display:block"><b>${x.t}: ${x.name}</b><br><small>Reason for visit: ${x.d.s}<br>Registered at reception. Nurse has confirmed arrival.<br>Outside prescription: attached here if scanned at reception.<br>Nurse notes: none yet.</small><p><button class="btn" onclick="setSt('${x.t}','done','Patient called in.')">Call in patient</button> <button class="btn ghost" onclick="notes.push('Doctor: please prepare the next patient');toast('Message sent to the nurse deck.')">Message nurse</button></p></div>`).join("")||'<p class="empty">No patient waiting. Confirm an arrival on the Nurse deck.</p>'}`}}
+function book(){const name=$("kn").value.trim();if(!name){toast("Please type your name first.");return}
+const d=DOCS.find(x=>x.s==$("kd").value&&x.st!="off")||DOCS.find(x=>x.s==$("kd").value);
+P.push({t:"T-"+(++n),name,d,st:"reg"});toast("Booked. Reception has your file.");draw()}
+function help(){if(!alerts.length)alerts.push("Patient needs help");toast("Reception has been alerted.")}
+function setSt(t,s,m){P.find(x=>x.t==t).st=s;toast(m);draw()}
+draw();
+</script></body></html>
